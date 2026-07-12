@@ -1,0 +1,29 @@
+{
+  "name": "radio",
+  "version": "1.0.0",
+  "description": "The world has been shared through eyes for decades. It's time to share it through ears.",
+  "license": "ISC",
+  "author": "ib-8",
+  "type": "commonjs",
+  "main": "server.js",
+ "scripts": {
+  "dev": "nodemon src/server.js",
+  "start": "node src/server.js"
+},
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.4",
+    "morgan": "^1.11.0",
+    "multer": "^2.2.0",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

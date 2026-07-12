@@ -1,0 +1,18 @@
+const express = require("express");
+const authRoutes = require("./auth.routes");
+const uploadRoutes = require("./upload.routes");
+const postRoutes = require("./post.routes")
+
+const router = express.Router();
+
+router.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Radio API v1",
+  });
+});
+router.use("/uploads", uploadRoutes);
+router.use("/auth", authRoutes);
+router.use("/posts",postRoutes)
+
+module.exports = router;

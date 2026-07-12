@@ -1,0 +1,18 @@
+module.exports = [
+  "Nature",
+  "City",
+  "Music",
+  "Voice",
+  "Story",
+  "Travel",
+  "Animals",
+  "Gaming",
+  "Relax",
+  "Night",
+  "Rain",
+  "Ocean",
+  "Forest",
+  "Funny",
+  "Motivation",
+  "Study",
+];
