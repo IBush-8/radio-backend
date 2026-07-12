@@ -12,6 +12,20 @@ const createPost = async (req, res) => {
     data: result,
   });
 };
+const getFeed = async (req, res) => {
+  const { page = 1, limit = 10 } = req.query;
+
+  const result = await postServices.getFeed(page, limit);
+
+  return apiResponse({
+    res,
+    statusCode: 200,
+    message: "Feed fetched successfully.",
+    data: result,
+  });
+};
+
 module.exports = {
-    createPost
-}
+  createPost,
+  getFeed
+};

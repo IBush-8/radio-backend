@@ -13,4 +13,9 @@ router.post(
   validate,
   asyncHandler(postController.createPost)
 );
+router.get(
+  "/feed",
+  authMiddleware,
+  asyncHandler(postController.getFeed)
+);
 module.exports =router
