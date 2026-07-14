@@ -2,6 +2,7 @@ const express = require("express");
 const authRoutes = require("./auth.routes");
 const uploadRoutes = require("./upload.routes");
 const postRoutes = require("./post.routes");
+const userRoutes = require("./user.routes")
 
 const router = express.Router();
 
@@ -14,5 +15,6 @@ router.get("/", (req, res) => {
 router.use("/uploads", uploadRoutes);
 router.use("/auth", authRoutes);
 router.use("/posts", postRoutes);
+router.use("/users",userRoutes);
 
 module.exports = router;
