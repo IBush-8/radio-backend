@@ -42,6 +42,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
       maxlength: 160,
+      trim: true,
     },
 
     followersCount: {
