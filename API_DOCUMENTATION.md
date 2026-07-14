@@ -1,6 +1,6 @@
-# Radio API Documentation
+# Radio Backend API Documentation
 
-Base URL
+## Base URL
 
 ```
 http://localhost:3000/api/v1
@@ -10,54 +10,30 @@ http://localhost:3000/api/v1
 
 # Authentication
 
+All protected endpoints require JWT.
+
+Header:
+
+```
+Authorization: Bearer <access_token>
+```
+
+---
+
+# Authentication APIs
+
 ## Register
 
-Create new user.
+POST `/auth/register`
 
-### Endpoint
-
-```
-POST /auth/register
-```
-
-### Request Body
+### Body
 
 ```json
 {
   "username": "amir",
   "displayName": "Amir Mohammad",
-  "email": "amir@test.com",
+  "email": "amir@example.com",
   "password": "12345678"
-}
-```
-
-### Success Response
-
-Status
-
-```
-201 Created
-```
-
-```json
-{
-  "success": true,
-  "message": "User registered successfully.",
-  "data": {
-    "user": {
-      "_id": "...",
-      "username": "amir",
-      "displayName": "Amir Mohammad",
-      "email": "amir@test.com",
-      "avatarUrl": null,
-      "bio": "",
-      "followersCount": 0,
-      "followingCount": 0,
-      "postsCount": 0,
-      "isVerified": false
-    },
-    "token": "JWT_TOKEN"
-  }
 }
 ```
 
@@ -65,144 +41,308 @@ Status
 
 ## Login
 
-### Endpoint
+POST `/auth/login`
 
-```
-POST /auth/login
-```
-
-### Request Body
+### Body
 
 ```json
 {
-  "email": "amir@test.com",
+  "email": "amir@example.com",
   "password": "12345678"
 }
 ```
 
-### Success Response
+### Response
 
-Status
+Returns JWT token.
+
+---
+
+# Upload
+
+## Upload Audio
+
+POST `/uploads/audio`
+
+Content-Type:
 
 ```
-200 OK
+multipart/form-data
 ```
+
+Field:
+
+```
+audio
+```
+
+Response:
 
 ```json
 {
-  "success": true,
-  "message": "Login successful.",
-  "data": {
-    "user": {
-      "_id": "...",
-      "username": "amir",
-      "displayName": "Amir Mohammad",
-      "email": "amir@test.com",
-      "avatarUrl": null,
-      "bio": "",
-      "followersCount": 0,
-      "followingCount": 0,
-      "postsCount": 0,
-      "isVerified": false
-    },
-    "token": "JWT_TOKEN"
+  "url": "/uploads/audio/filename.mp3",
+  "duration": 12,
+  "size": 84562
+}
+```
+
+---
+
+# Posts
+
+## Create Post
+
+POST `/posts`
+
+Authentication required.
+
+Body:
+
+```json
+{
+  "audio": {
+    "url": "/uploads/audio/file.mp3",
+    "duration": 12,
+    "size": 84562
+  },
+  "image": {
+    "url": null
+  },
+  "caption": "My first post",
+  "hashtags": [
+    "music",
+    "radio"
+  ],
+  "category": "Voice"
+}
+```
+
+---
+
+## Feed
+
+GET `/posts?page=1&limit=10`
+
+Returns:
+
+- posts
+- page
+- limit
+- totalPosts
+- totalPages
+- hasNextPage
+
+Infinite scroll should use page and hasNextPage.
+
+---
+
+# Likes
+
+## Toggle Like
+
+POST
+
+```
+/posts/:postId/like
+```
+
+Response
+
+```json
+{
+    "liked": true
+}
+```
+
+or
+
+```json
+{
+    "liked": false
+}
+```
+
+---
+
+# Voice Replies
+
+## Create Voice Reply
+
+POST
+
+```
+/posts/:postId/voice-replies
+```
+
+Authentication required.
+
+Body
+
+```json
+{
+  "audio": {
+    "url": "/uploads/audio/file.mp3",
+    "duration": 10,
+    "size": 52000
   }
 }
 ```
 
 ---
 
-## Get Current User
+## Get Voice Replies
 
-### Endpoint
-
-```
-GET /auth/me
-```
-
-### Headers
+GET
 
 ```
-Authorization: Bearer JWT_TOKEN
+/posts/:postId/voice-replies?page=1&limit=20
 ```
 
-### Success Response
+Returns paginated voice replies.
 
-Status
+---
+
+# Tune In
+
+(Tune In is the product name for Follow.)
+
+---
+
+## Toggle Tune In
+
+POST
 
 ```
-200 OK
+/users/:userId/tune-in
 ```
+
+Response
 
 ```json
 {
-  "success": true,
-  "message": "User fetched successfully.",
-  "data": {
-    "user": {
-      "_id": "...",
-      "username": "amir",
-      "displayName": "Amir Mohammad",
-      "email": "amir@test.com",
-      "avatarUrl": null,
-      "bio": "",
-      "followersCount": 0,
-      "followingCount": 0,
-      "postsCount": 0,
-      "isVerified": false
-    }
-  }
+    "tunedIn": true
+}
+```
+
+or
+
+```json
+{
+    "tunedIn": false
 }
 ```
 
 ---
 
-# Error Response
+## Listeners
 
-All endpoints return errors in the same format.
-
-Status
+GET
 
 ```
-400 / 401 / 403 / 404 / 500
+/users/:userId/listeners?page=1&limit=20
 ```
+
+Returns paginated listeners.
+
+---
+
+## Listening
+
+GET
+
+```
+/users/:userId/listening?page=1&limit=20
+```
+
+Returns paginated listening users.
+
+---
+
+# Profile
+
+## My Profile
+
+GET
+
+```
+/users/me
+```
+
+---
+
+## User Profile
+
+GET
+
+```
+/users/:userId
+```
+
+Returns
+
+- avatarUrl
+- username
+- displayName
+- bio
+- listenersCount
+- listeningCount
+- postsCount
+- isTunedIn
+
+---
+
+## User Posts
+
+GET
+
+```
+/users/:userId/posts?page=1&limit=10
+```
+
+Returns paginated posts.
+
+---
+
+## Update Profile
+
+PATCH
+
+```
+/users/me
+```
+
+Body
 
 ```json
 {
-  "success": false,
-  "message": "Error message"
+  "displayName": "Amir Mohammad",
+  "username": "amir",
+  "bio": "Building the future with sound.",
+  "avatarUrl": "/uploads/avatar/avatar.png"
 }
 ```
 
 ---
 
-# Authorization
+# Pagination
 
-Protected endpoints require:
+All paginated endpoints return:
 
-```
-Authorization: Bearer JWT_TOKEN
+```json
+{
+    "page": 1,
+    "limit": 10,
+    "totalPages": 5,
+    "hasNextPage": true
+}
 ```
 
 ---
 
-# Response Format
+# Notes for Frontend
 
-Every successful response follows this structure.
-
-```json
-{
-  "success": true,
-  "message": "Success message",
-  "data": {}
-}
-```
-
-Every failed response follows this structure.
-
-```json
-{
-  "success": false,
-  "message": "Error message"
-}
-```
+- Always send JWT for protected endpoints.
+- Feed, User Posts, Listeners, Listening and Voice Replies use infinite scrolling.
+- Upload audio first, then use the returned URL when creating posts or voice replies.
+- "Tune In" is the UI name. Backend internally uses Follow.
+- Avatar field name is **avatarUrl**.
