@@ -1,6 +1,7 @@
 const Post = require("../models/Post");
 const Like = require("../models/Like");
 const ApiError = require("../utils/ApiError");
+const notificationService = require("./notification.service");
 
 const toggleLike = async (userId, postId) => {
   const post = await Post.findById(postId);
@@ -38,6 +39,14 @@ const toggleLike = async (userId, postId) => {
       likesCount: 1,
     },
   });
+
+await notificationService.createNotification({
+  recipient: post.author,
+  sender: userId,
+  type: "LIKE",
+  post: post._id,
+});
+
 
   return {
     liked: true,

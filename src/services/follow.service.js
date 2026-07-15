@@ -1,6 +1,7 @@
 const Follow = require("../models/Follow");
 const User = require("../models/User");
 const ApiError = require("../utils/ApiError");
+const {createNotification} = require("./notification.service")
 
 const toggleFollow = async (followerId, followingId) => {
   if (followerId.toString() === followingId.toString()) {
@@ -53,6 +54,11 @@ const toggleFollow = async (followerId, followingId) => {
     $inc: {
       followersCount: 1,
     },
+  });
+    await notificationService.createNotification({
+    recipient: targetUserId,
+    sender: userId,
+    type: "TUNE_IN",
   });
 
   return {
@@ -115,6 +121,7 @@ const getListening = async (userId, page = 1, limit = 20) => {
     follower: userId,
   });
 
+
   return {
     listening,
     page,
@@ -128,5 +135,5 @@ const getListening = async (userId, page = 1, limit = 20) => {
 module.exports = {
   toggleFollow,
   getListeners,
-  getListening
+  getListening,
 };

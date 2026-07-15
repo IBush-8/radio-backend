@@ -1,6 +1,7 @@
 const Post = require("../models/Post");
 const VoiceReply = require("../models/VoiceReply");
 const ApiError = require("../utils/ApiError");
+const {createNotification} = require("./notification.service")
 
 const createVoiceReply = async (userId, postId, replyData) => {
   const post = await Post.findById(postId);
@@ -43,6 +44,13 @@ const getVoiceReplies = async (postId, page = 1, limit = 20) => {
     .limit(limit);
   const totalReplies = await VoiceReply.countDocuments({
     post: postId,
+  });
+  await notificationService.createNotification({
+    recipient: post.author,
+    sender: userId,
+    type: "VOICE_REPLY",
+    post: post._id,
+    voiceReply: voiceReply._id,
   });
 
   return {

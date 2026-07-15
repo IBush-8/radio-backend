@@ -336,6 +336,26 @@ All paginated endpoints return:
     "hasNextPage": true
 }
 ```
+# Search
+
+## Search Users
+
+GET
+
+Authentication required.
+
+Response:
+
+```json
+{
+  "users": [],
+  "page": 1,
+  "limit": 10,
+  "totalUsers": 100,
+  "totalPages": 10,
+  "hasNextPage": true
+}
+/search/posts?q=rain&page=1&limit=10
 
 ---
 

@@ -3,6 +3,7 @@ const authRoutes = require("./auth.routes");
 const uploadRoutes = require("./upload.routes");
 const postRoutes = require("./post.routes");
 const userRoutes = require("./user.routes")
+const notificationRoutes = require("./notification.routes")
 
 
 const router = express.Router();
@@ -18,5 +19,6 @@ router.use("/auth", authRoutes);
 router.use("/posts", postRoutes);
 router.use("/users",userRoutes);
 router.use("/search", require("./search.routes"));
+router.use("/notifications",notificationRoutes)
 
 module.exports = router;
