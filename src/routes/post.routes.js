@@ -5,7 +5,7 @@ const authMiddleware = require("../middleware/auth.middleware");
 const likeController = require("../controllers/like.controller");
 const postController = require("../controllers/post.controller");
 const voiceReplyController = require("../controllers/voiceReply.controller");
-const { createPostValidator } = require("../validators/post.validator");
+const { createPostValidator ,updatePostValidator} = require("../validators/post.validator");
 const {
   createVoiceReplyValidator,
 } = require("../validators/voiceReply.validator");
@@ -34,5 +34,17 @@ router.post(
 router.get(
   "/:postId/voice-replies",authMiddleware,
   asyncHandler(voiceReplyController.getVoiceReplies)
+);
+router.patch(
+  "/:id",
+  authMiddleware,
+  updatePostValidator,
+  validate,
+  asyncHandler(postController.updatePost)
+);
+router.delete(
+  "/:id",
+  authMiddleware,
+  asyncHandler(postController.deletePost)
 );
 module.exports = router;

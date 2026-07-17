@@ -51,7 +51,22 @@ const createPostValidator = [
     .isIn(CATEGORIES)
     .withMessage("Invalid category."),
 ];
+const updatePostValidator = [
+  body("caption")
+    .optional()
+    .isString()
+    .trim()
+    .isLength({ max: 300 })
+    .withMessage("Caption must not exceed 300 characters."),
+
+  body("imageUrl")
+    .optional()
+    .isString()
+    .trim()
+    .withMessage("Image URL must be a string."),
+];
 
 module.exports = {
   createPostValidator,
+  updatePostValidator
 };

@@ -358,6 +358,129 @@ Response:
 /search/posts?q=rain&page=1&limit=10
 
 ---
+# Notifications
+
+Authentication required.
+
+---
+
+## Get Notifications
+
+**GET**
+
+```http
+/api/v1/notifications?page=1&limit=20
+```
+
+### Query Parameters
+
+| Name  | Type   | Required | Default |
+| ----- | ------ | -------- | ------- |
+| page  | Number | No       | 1       |
+| limit | Number | No       | 20      |
+
+### Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "notifications": [
+      {
+        "_id": "...",
+        "recipient": "...",
+        "sender": {
+          "_id": "...",
+          "username": "amir",
+          "displayName": "Amir Mohammad",
+          "avatarUrl": "..."
+        },
+        "type": "LIKE",
+        "post": {
+          "_id": "...",
+          "caption": "Rain at midnight",
+          "audio": {
+            "url": "/uploads/audio/rain.mp3"
+          }
+        },
+        "voiceReply": null,
+        "data": {},
+        "isRead": false,
+        "createdAt": "...",
+        "updatedAt": "..."
+      }
+    ],
+    "page": 1,
+    "limit": 20,
+    "totalNotifications": 12,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "unreadCount": 3
+  }
+}
+```
+
+---
+
+## Mark Notification as Read
+
+**PATCH**
+
+```http
+/api/v1/notifications/:id/read
+```
+
+### Response
+
+```json
+{
+  "success": true,
+  "message": "Notification marked as read.",
+  "data": {}
+}
+```
+
+---
+
+## Mark All Notifications as Read
+
+**PATCH**
+
+```http
+/api/v1/notifications/read-all
+```
+
+### Response
+
+```json
+{
+  "success": true,
+  "message": "All notifications marked as read.",
+  "modifiedCount": 5
+}
+```
+
+---
+
+## Notification Types
+
+| Type         | Description                   |
+| ------------ | ----------------------------- |
+| LIKE         | Someone liked your sound      |
+| VOICE_REPLY  | Someone replied to your sound |
+| TUNE_IN      | Someone tuned in to you       |
+| TIME_CAPSULE | Reserved for future releases  |
+| SYSTEM       | System notifications          |
+
+---
+
+## Notes
+
+* Notifications are returned from newest to oldest.
+* Pagination is supported.
+* `unreadCount` represents the total number of unread notifications.
+* Users do not receive notifications for their own actions.
+
 
 # Notes for Frontend
 
