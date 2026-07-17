@@ -3,6 +3,7 @@ const Like = require("../models/Like");
 const VoiceReply = require("../models/VoiceReply");
 const Notification = require("../models/Notification");
 
+
 const createPost = async (userId, postData) => {
   const post = await Post.create({
     author: userId,
@@ -85,18 +86,15 @@ const deletePost = async (postId, userId) => {
   }
 
   await Promise.all([
-    Like.deleteMany({
-      post: postId,
-    }),
+    Like.deleteMany({ post: postId }),
 
-    VoiceReply.deleteMany({
-      post: postId,
-    }),
+    VoiceReply.deleteMany({ post: postId }),
 
-    Notification.deleteMany({
-      post: postId,
-    }),
-  ]);
+    Notification.deleteMany({ post: postId }),
+
+    SavedPost.deleteMany({ post: postId }),
+]);
+
 
   await post.deleteOne();
 
